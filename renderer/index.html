@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="main">
+    <h1 class="title">YT → MP3 / MP4</h1>
+    <p class="sub">Paste a YouTube link, pick a format, download.</p>
+
+    <form id="form" class="card">
+      <input id="url" class="input" type="url" required autofocus
+             placeholder="https://www.youtube.com/watch?v=..." spellcheck="false">
+
+      <div class="toggle" role="radiogroup" aria-label="Format">
+        <button type="button" role="radio" data-format="mp3" aria-checked="true" class="active">MP3 · audio</button>
+        <button type="button" role="radio" data-format="mp4" aria-checked="false">MP4 · video</button>
+      </div>
+
+      <button id="go" class="go" type="submit" disabled>Convert</button>
+
+      <div id="progress" class="progress" hidden>
+        <div class="bar"><div id="fill" class="fill"></div></div>
+        <div class="progress-row">
+          <span id="status" class="status">Starting…</span>
+          <button id="cancel" type="button" class="link">Cancel</button>
+        </div>
+      </div>
+
+      <p id="error" class="error" hidden></p>
+
+      <div id="done" class="done" hidden>
+        <span>Saved <strong id="done-name"></strong> to Downloads</span>
+        <button id="show" type="button" class="link">Show in folder</button>
+      </div>
+    </form>
+
+    <p class="note">Files save to your Downloads folder. Only download content you have the rights to.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "name": "yt-converter",
+  "productName": "YT Converter",
+  "version": "1.0.0",
+  "description": "YouTube to MP3 / MP4, runs on your own computer",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "fetch-bin": "node scripts/fetch-binaries.js",
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "extract-zip": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.ytconverter.desktop",
+    "productName": "YT Converter",
+    "files": [
+      "main.js",
+      "preload.js",
+      "converter.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin/${platform}-${arch}",
+        "to": "bin"
+      }
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "artifactName": "YT-Converter-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "category": "public.app-category.utilities"
+    }
+  }
+}
