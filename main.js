@@ -48,6 +48,8 @@ function createWindow() {
     title: "YT Converter",
     autoHideMenuBar: true,
     backgroundColor: "#0a0a0a",
+    // Installed builds use the icon baked into the .exe/.app; this covers `npm start`.
+    ...(app.isPackaged ? {} : { icon: path.join(__dirname, "build", "icon-win.png") }),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,   // page JS can't touch Node/Electron

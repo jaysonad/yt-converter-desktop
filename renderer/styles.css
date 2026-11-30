@@ -38,6 +38,9 @@ body {
   gap: 0.75rem;
 }
 
+/* The SVG has padding around the tile, so pull the title up a bit. */
+.logo { margin-bottom: -0.5rem; }
+
 .title {
   font-size: clamp(2rem, 7vw, 2.75rem);
   letter-spacing: -0.03em;
